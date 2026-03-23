@@ -123,4 +123,4 @@ main.ipynb 실행
 
 ## Contact
 
-GitHub: [https://github.com/rootjihn](https://github.com/rootjihn)
+GitHub: [https://github.com/rootjihn/my-projects](https://github.com/rootjihn/my-projects)
