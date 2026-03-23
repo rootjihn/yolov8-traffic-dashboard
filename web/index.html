@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Traffic Lane Analytics Dashboard</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>Traffic Lane Analytics Dashboard</h1>
+        <p class="sub">차선별 혼잡도, 전체 혼잡도, 평균 혼잡도, 누적 차량 수를 동시에 보는 대시보드</p>
+      </div>
+      <div class="badge" id="gradeBadge">-</div>
+    </header>
+
+    <main class="layout">
+      <section class="card viewer-card">
+        <div class="viewer-head">
+          <div class="meta">
+            <div class="k">Frame</div>
+            <div class="v"><span id="frameIdx">0</span> / <span id="frameTotal">0</span></div>
+          </div>
+          <div class="meta">
+            <div class="k">Vehicles</div>
+            <div class="v" id="vehCount">-</div>
+          </div>
+          <div class="meta">
+            <div class="k">Lane N</div>
+            <div class="v" id="laneN">-</div>
+          </div>
+          <div class="meta">
+            <div class="k">Total Occupancy</div>
+            <div class="v" id="occ">-</div>
+          </div>
+        </div>
+
+        <div class="img-wrap">
+          <img id="frameImg" alt="frame" />
+        </div>
+
+        <div class="lane-strip" id="laneStrip"></div>
+
+        <div class="controls">
+          <button id="btnPrev">⟨</button>
+          <button id="btnPlay">Play</button>
+          <button id="btnNext">⟩</button>
+          <input id="slider" type="range" min="0" max="0" value="0" />
+          <div class="speed">
+            <label>FPS</label>
+            <input id="fps" type="number" min="1" max="30" value="8" />
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard">
+        <section class="card chart-card">
+          <div class="chart-head">
+            <h2>1. 차선별 혼잡도 추이</h2>
+            <p class="sub">스무딩 처리된 차선별 점유율(%)</p>
+          </div>
+          <div class="chart-pad">
+            <canvas id="laneOccChart"></canvas>
+          </div>
+        </section>
+
+        <section class="card chart-card">
+          <div class="chart-head">
+            <h2>2. 전체 혼잡도 추이</h2>
+            <p class="sub">전체 도로 ROI 기준 혼잡도 변화</p>
+          </div>
+          <div class="chart-pad">
+            <canvas id="totalOccChart"></canvas>
+          </div>
+        </section>
+
+        <section class="card chart-card">
+          <div class="chart-head">
+            <h2>3. 차선별 평균 혼잡도</h2>
+            <p class="sub">전체 구간 평균으로 본 차선별 비교</p>
+          </div>
+          <div class="chart-pad">
+            <canvas id="laneAvgOccChart"></canvas>
+          </div>
+        </section>
+
+        <section class="card chart-card">
+          <div class="chart-head">
+            <h2>4. 차선별 누적 차량 수</h2>
+            <p class="sub">차선별 누적 차량 감지량</p>
+          </div>
+          <div class="chart-pad">
+            <canvas id="cumLaneCountChart"></canvas>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Tip: Space=재생/정지, ←/→=프레임 이동, 그래프 클릭=해당 프레임 이동</span>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

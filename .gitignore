@@ -1,0 +1,72 @@
+# =========================
+# Python cache
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# =========================
+# Virtual environments
+# =========================
+.venv/
+venv/
+env/
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# Editor / IDE
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Logs / temp files
+# =========================
+*.log
+*.tmp
+*.temp
+
+# =========================
+# Large model files
+# =========================
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# =========================
+# Raw / source data (large)
+# =========================
+data/raw_images/
+data/raw_videos/
+data/zip/
+data/ua_detrac/
+
+# =========================
+# Generated experiment outputs
+# =========================
+outputs/
+runs/
+
+# =========================
+# Python build artifacts
+# =========================
+build/
+dist/
+*.egg-info/
+
+# =========================
+# Node (if later added)
+# =========================
+node_modules/
